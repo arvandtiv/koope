@@ -1,8 +1,8 @@
-// Koope catalog — 200 products, 30 categories. Generated data layer (v2.0).
+// Koope catalog — 202 products, 30 categories. Generated data layer (v2.0).
 // Each product: id = koope catalog #ID (searchable), seq = internal key for Supabase.
 // Auto-synced from shop.koope.de — see scripts/sync-catalog.mjs.
 
-window.KOOPE_UPDATED = '28.11.2026';
+window.KOOPE_UPDATED = '29.11.2026';
 
 window.KOOPE_CATEGORIES = [
   { badge: 'getraenke', title: 'Drinks', ids: [1,2,3,4,5,6,7,8,9,10] },
@@ -34,7 +34,7 @@ window.KOOPE_CATEGORIES = [
   { badge: 'koerperpflege', title: 'Personal Care & Soaps', ids: [128,129,130,131,132,133,192,193,194,195] },
   { badge: 'reinigung', title: 'Cleaning Products (Sonett)', ids: [134,135,136,137,138,139,140,141,142,143,144,166,167,168] },
   { badge: 'nonfood', title: 'Non-Food & Household', ids: [145,146,147,148,149,150,151,171] },
-  { badge: 'neu', title: 'Neu / Unsortiert', ids: [172,173,174,175,178,180,181,182,183,185,191,196,197,198,199,200] },
+  { badge: 'neu', title: 'Neu / Unsortiert', ids: [172,173,174,175,178,180,181,182,183,185,191,196,197,198,199,200,201,202] },
 ];
 
 window.KOOPE_PRODUCTS = [
@@ -238,4 +238,6 @@ window.KOOPE_PRODUCTS = [
   { seq: 198, id: '320', name: 'Obst, Clementinen (IT), [BESTELLWARE]', detail: '1kg', unit: '1kg', price: '4,77 €', cat: 'neu', isNew: true, unavailable: true },
   { seq: 199, id: '308', name: 'Obst, Orangen, Navel (IT) [BESTELLWARE]', detail: 'ca. 1 kg', unit: 'kg', price: '3,49 €/kg', cat: 'neu', isNew: true, unavailable: true },
   { seq: 200, id: '323', name: 'Obst, Zitronen (IT), [Bestellware]', detail: '500g', unit: '500g', price: '2,03 €', cat: 'neu', isNew: true, unavailable: true },
+  { seq: 201, id: '336', name: 'Obst Orangen [IT] Navel [LAGERWARE]', detail: 'ca. 1 kg', unit: 'kg', price: '3,49 €/kg', cat: 'neu', isNew: true },
+  { seq: 202, id: '328', name: 'Obst, Clementinen (IT), [Lagerware]', detail: 'ca. 1 kg', unit: 'kg', price: '4,77 €/kg', cat: 'neu', isNew: true },
 ];
