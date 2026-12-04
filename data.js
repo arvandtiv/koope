@@ -2,7 +2,7 @@
 // Each product: id = koope catalog #ID (searchable), seq = internal key for Supabase.
 // Auto-synced from shop.koope.de — see scripts/sync-catalog.mjs.
 
-window.KOOPE_UPDATED = '03.12.2026';
+window.KOOPE_UPDATED = '04.12.2026';
 
 window.KOOPE_CATEGORIES = [
   { badge: 'getraenke', title: 'Drinks', ids: [1,2,3,4,5,6,7,8,9,10] },
@@ -136,7 +136,7 @@ window.KOOPE_PRODUCTS = [
   { seq: 96, id: '89', name: 'Rübenzucker (DE)', detail: 'nach Gewicht', unit: 'kg', price: '2,16 €/kg', cat: 'salz' },
   { seq: 97, id: '170', name: 'Gemüsebrühe, hefefrei vegan (Erntesegen)', detail: 'nach Gewicht', unit: 'kg', price: '10,70 €/kg', cat: 'bruehe', unavailable: true },
   { seq: 98, id: '314', name: 'Ingwer, gemahlen', detail: 'nach Gewicht', unit: 'kg', price: '11,46 €/kg', cat: 'gewuerze' },
-  { seq: 99, id: '350', name: 'Kreuzkümmel (Cumin), gemahlen', detail: 'nach Gewicht', unit: 'kg', price: '43,70 €/kg', cat: 'gewuerze' },
+  { seq: 99, id: '350', name: 'Kreuzkümmel (Cumin), gemahlen', detail: 'nach Gewicht', unit: 'kg', price: '45,89 €/kg', cat: 'gewuerze' },
   { seq: 100, id: '227', name: 'Curry Mild (Karma Kollektiv, IND/EGY)', detail: 'nach Gewicht', unit: 'kg', price: '34,83 €/kg', cat: 'gewuerze' },
   { seq: 101, id: '228', name: 'Kurkuma, gemahlen (Madagaskar)', detail: 'nach Gewicht', unit: 'kg', price: '23,64 €/kg', cat: 'gewuerze' },
   { seq: 102, id: '230', name: 'Muskatnuss, gemahlen (Indien)', detail: 'nach Gewicht', unit: 'kg', price: '62,22 €/kg', cat: 'gewuerze' },
