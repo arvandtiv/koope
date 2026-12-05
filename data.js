@@ -1,8 +1,8 @@
-// Koope catalog — 202 products, 30 categories. Generated data layer (v2.0).
+// Koope catalog — 204 products, 30 categories. Generated data layer (v2.0).
 // Each product: id = koope catalog #ID (searchable), seq = internal key for Supabase.
 // Auto-synced from shop.koope.de — see scripts/sync-catalog.mjs.
 
-window.KOOPE_UPDATED = '04.12.2026';
+window.KOOPE_UPDATED = '05.12.2026';
 
 window.KOOPE_CATEGORIES = [
   { badge: 'getraenke', title: 'Drinks', ids: [1,2,3,4,5,6,7,8,9,10] },
@@ -14,7 +14,7 @@ window.KOOPE_CATEGORIES = [
   { badge: 'getreide', title: 'Grains & Flour', ids: [29,30,31,32,33,34,35,36,37,38,152,162] },
   { badge: 'muesli', title: 'Muesli & Flakes', ids: [39,40,41] },
   { badge: 'reis', title: 'Rice & Legumes', ids: [42,43,44,45,46,47,48,49,50,163,164] },
-  { badge: 'nuesse', title: 'Nuts & Seeds', ids: [51,52,53,54,55,56,57,58,59,60,189,190] },
+  { badge: 'nuesse', title: 'Nuts & Seeds', ids: [51,52,53,54,55,56,57,58,59,60,189,190,204] },
   { badge: 'nussmus', title: 'Nut Butter', ids: [61,62,63,64,65,66,158,188] },
   { badge: 'aufstriche', title: 'Savory Spreads', ids: [67,68,69,70,71,72,73,74,75,159,160,161] },
   { badge: 'frucht', title: 'Fruit Spreads', ids: [76,77,78] },
@@ -34,7 +34,7 @@ window.KOOPE_CATEGORIES = [
   { badge: 'koerperpflege', title: 'Personal Care & Soaps', ids: [128,129,130,131,132,133,192,193,194,195] },
   { badge: 'reinigung', title: 'Cleaning Products (Sonett)', ids: [134,135,136,137,138,139,140,141,142,143,144,166,167,168] },
   { badge: 'nonfood', title: 'Non-Food & Household', ids: [145,146,147,148,149,150,151,171] },
-  { badge: 'neu', title: 'Neu / Unsortiert', ids: [172,173,174,175,178,180,181,182,183,185,191,196,197,198,199,200,201,202] },
+  { badge: 'neu', title: 'Neu / Unsortiert', ids: [172,173,174,175,178,180,181,182,183,185,191,196,197,198,199,200,201,202,203] },
 ];
 
 window.KOOPE_PRODUCTS = [
@@ -240,4 +240,6 @@ window.KOOPE_PRODUCTS = [
   { seq: 200, id: '323', name: 'Obst, Zitronen (IT), [Bestellware]', detail: '500g', unit: '500g', price: '2,03 €', cat: 'neu', isNew: true, unavailable: true },
   { seq: 201, id: '336', name: 'Obst Orangen [IT] Navel [LAGERWARE]', detail: 'ca. 1 kg', unit: 'kg', price: '3,49 €/kg', cat: 'neu', isNew: true },
   { seq: 202, id: '328', name: 'Obst, Clementinen (IT), [Lagerware]', detail: 'ca. 1 kg', unit: 'kg', price: '4,77 €/kg', cat: 'neu', isNew: true },
+  { seq: 203, id: '401', name: 'Mohn', detail: '1 kg, ca. 1 kg', unit: 'kg', price: '6,18 €/kg', cat: 'neu', isNew: true },
+  { seq: 204, id: '399', name: 'Nüsse, Mandeln, ganz (ES)', detail: 'ca. 1 kg', unit: 'kg', price: '14,96 €/kg', cat: 'nuesse', isNew: true },
 ];
