@@ -2,7 +2,7 @@
 // Each product: id = koope catalog #ID (searchable), seq = internal key for Supabase.
 // Auto-synced from shop.koope.de — see scripts/sync-catalog.mjs.
 
-window.KOOPE_UPDATED = '09.12.2026';
+window.KOOPE_UPDATED = '10.12.2026';
 
 window.KOOPE_CATEGORIES = [
   { badge: 'getraenke', title: 'Drinks', ids: [1,2,3,4,5,6,7,8,9,10] },
@@ -87,7 +87,7 @@ window.KOOPE_PRODUCTS = [
   { seq: 47, id: '155', name: 'Rote Linsen (Tarabao, TR)', detail: 'nach Gewicht', unit: 'kg', price: '4,38 €/kg', cat: 'reis' },
   { seq: 48, id: '116', name: 'Kichererbsen (Jonas Schulze Niehoff, DE–Sachsen-Anhalt)', detail: 'nach Gewicht', unit: 'kg', price: '3,92 €/kg', cat: 'reis' },
   { seq: 49, id: '175', name: 'Sojaschnetzel, grob (Sobo, DE/EU)', detail: 'nach Gewicht', unit: 'kg', price: '8,53 €/kg', cat: 'reis' },
-  { seq: 50, id: '188', name: 'Leinsamen, braun (Tarabao, DE–Hessen)', detail: 'nach Gewicht', unit: 'kg', price: '5,50 €/kg', cat: 'reis' },
+  { seq: 50, id: '188', name: 'Leinsamen, braun (Tarabao, DE–Hessen)', detail: 'nach Gewicht', unit: 'kg', price: '5,51 €/kg', cat: 'reis' },
   { seq: 51, id: '63', name: 'Kürbiskerne (Biogewinner, AT)', detail: 'nach Gewicht', unit: 'kg', price: '11,56 €/kg', cat: 'nuesse' },
   { seq: 52, id: '173', name: 'Sesam, ungeschält (Uganda)', detail: 'nach Gewicht', unit: 'kg', price: '5,55 €/kg', cat: 'nuesse' },
   { seq: 53, id: '181', name: 'Sonnenblumenkerne (Riesernuss, DE–Bayern, Bioland)', detail: 'nach Gewicht', unit: 'kg', price: '3,77 €/kg', cat: 'nuesse' },
@@ -156,12 +156,12 @@ window.KOOPE_PRODUCTS = [
   { seq: 116, id: '159', name: 'Feigen (Messenien, GR)', detail: 'nach Gewicht', unit: 'kg', price: '12,36 €/kg', cat: 'trocken' },
   { seq: 117, id: '369', name: 'Heidelbeeren, gefriergetrocknet (Tarabao, Chile)', detail: 'nach Gewicht', unit: 'kg', price: '77,52 €/kg', cat: 'trocken' },
   { seq: 118, id: '162', name: 'Maulbeeren (Tarabao, Türkei)', detail: 'nach Gewicht', unit: 'kg', price: '14,49 €/kg', cat: 'trocken' },
-  { seq: 119, id: '165', name: 'Pflaumen, entsteint (Tarabao, Bulgarien)', detail: 'nach Gewicht', unit: 'kg', price: '10,00 €/kg', cat: 'trocken' },
+  { seq: 119, id: '165', name: 'Pflaumen, entsteint (Tarabao, Bulgarien)', detail: 'nach Gewicht', unit: 'kg', price: '14,49 €/kg', cat: 'trocken' },
   { seq: 120, id: '55', name: 'Sultaninen (Türkei)', detail: 'nach Gewicht', unit: 'kg', price: '7,90 €/kg', cat: 'trocken' },
   { seq: 121, id: '160', name: 'Kalamon-Oliven (Messenien, GR)', detail: 'nach Gewicht', unit: 'kg', price: '14,98 €/kg', cat: 'oliven' },
   { seq: 122, id: '251', name: 'Choco Knuspies Dunkel – Kichererbsen (Hülsenreich)', detail: 'nach Gewicht', unit: 'kg', price: '22,47 €/kg', cat: 'schoko', unavailable: true },
   { seq: 123, id: '348', name: 'Kakaopulver (Nusskauf, Peru/DR)', detail: 'nach Gewicht', unit: 'kg', price: '24,14 €/kg', cat: 'schoko' },
-  { seq: 124, id: '245', name: 'Schokolade, Himbeeren in Zartbitter (Tarabao, Ghana)', detail: 'nach Gewicht', unit: 'kg', price: '32,47 €/kg', cat: 'schoko' },
+  { seq: 124, id: '245', name: 'Schokolade, Himbeeren in Zartbitter (Tarabao, Ghana)', detail: 'nach Gewicht', unit: 'kg', price: '33,59 €/kg', cat: 'schoko' },
   { seq: 125, id: '244', name: 'Schokolade, Zartbitter Kakaosplitter 70% (Tarabao, Ghana)', detail: 'nach Gewicht', unit: 'kg', price: '22,36 €/kg', cat: 'schoko' },
   { seq: 126, id: '381', name: 'Sorbet Schwarze Johannisbeere (Quietzsch)', detail: '110 ml', unit: 'Stk', price: '2,25 €', cat: 'eis' },
   { seq: 127, id: '380', name: 'Sorbet Zitrone (Quietzsch, Sizilien)', detail: '110 ml', unit: 'Stk', price: '2,25 €', cat: 'eis' },
