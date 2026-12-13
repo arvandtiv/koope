@@ -1,8 +1,8 @@
-// Koope catalog — 204 products, 30 categories. Generated data layer (v2.0).
+// Koope catalog — 207 products, 30 categories. Generated data layer (v2.0).
 // Each product: id = koope catalog #ID (searchable), seq = internal key for Supabase.
 // Auto-synced from shop.koope.de — see scripts/sync-catalog.mjs.
 
-window.KOOPE_UPDATED = '12.12.2026';
+window.KOOPE_UPDATED = '13.12.2026';
 
 window.KOOPE_CATEGORIES = [
   { badge: 'getraenke', title: 'Drinks', ids: [1,2,3,4,5,6,7,8,9,10] },
@@ -16,7 +16,7 @@ window.KOOPE_CATEGORIES = [
   { badge: 'reis', title: 'Rice & Legumes', ids: [42,43,44,45,46,47,48,49,50,163,164] },
   { badge: 'nuesse', title: 'Nuts & Seeds', ids: [51,52,53,54,55,56,57,58,59,60,189,190,204] },
   { badge: 'nussmus', title: 'Nut Butter', ids: [61,62,63,64,65,66,158,188] },
-  { badge: 'aufstriche', title: 'Savory Spreads', ids: [67,68,69,70,71,72,73,74,75,159,160,161] },
+  { badge: 'aufstriche', title: 'Savory Spreads', ids: [67,68,69,70,71,72,73,74,75,159,160,161,205,206,207] },
   { badge: 'frucht', title: 'Fruit Spreads', ids: [76,77,78] },
   { badge: 'fertig', title: 'Ready Meals', ids: [79,80] },
   { badge: 'tofu', title: 'Tofu – Tofurei Leipzig', ids: [81,82,83,84] },
@@ -242,4 +242,7 @@ window.KOOPE_PRODUCTS = [
   { seq: 202, id: '328', name: 'Obst, Clementinen (IT), [Lagerware]', detail: 'ca. 1 kg', unit: 'kg', price: '4,77 €/kg', cat: 'neu', isNew: true },
   { seq: 203, id: '401', name: 'Mohn', detail: '1 kg, ca. 1 kg', unit: 'kg', price: '6,18 €/kg', cat: 'neu', isNew: true },
   { seq: 204, id: '399', name: 'Nüsse, Mandeln, ganz (ES)', detail: 'ca. 1 kg', unit: 'kg', price: '14,96 €/kg', cat: 'nuesse', isNew: true },
+  { seq: 205, id: '402', name: 'Aufstrich, Apfel-Meerrettich (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '3,09 €', cat: 'aufstriche', isNew: true },
+  { seq: 206, id: '404', name: 'Aufstrich, Aubergine (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '2,75 €', cat: 'aufstriche', isNew: true },
+  { seq: 207, id: '403', name: 'Aufstrich, Möhre-Ingwer (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '2,75 €', cat: 'aufstriche', isNew: true },
 ];
