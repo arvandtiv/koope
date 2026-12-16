@@ -613,6 +613,23 @@
     }
     .segmented button.sel { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
 
+    .shared-banner {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .shared-banner a { color: var(--accent-strong); font-weight: 600; }
+    body.shared-offline .step,
+    body.shared-offline #reset-all,
+    body.shared-offline #reset-yes {
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
     /* loading overlay */
     #overlay {
       position: fixed; inset: 0; z-index: 99;
@@ -647,6 +664,7 @@
 
   <div class="sticky-region" id="sticky-region">
     <div class="page sticky-inner">
+      <div id="shared-banner" class="shared-banner" hidden></div>
       <div class="search-wrap">
         <svg class="icon-search" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>

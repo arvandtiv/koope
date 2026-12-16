@@ -17,7 +17,12 @@
 
   const _auth = JSON.parse(localStorage.getItem('koope-auth') || 'null');
   const USER_ID = _auth && _auth.username ? _auth.username : '';
-  if (!USER_ID) { window.location.replace('login.html'); return; }
+  const BROWSE = new URLSearchParams(location.search).get('browse') === '1';
+  if (!USER_ID && !BROWSE) { window.location.replace('login.html'); return; }
+
+  // True while the shared database cannot be reached. Writes stay off so a
+  // paused project cannot be replaced with an empty list.
+  let sharedOffline = false;
 
   const PRODUCTS = window.KOOPE_PRODUCTS;
   const CATEGORIES = window.KOOPE_CATEGORIES;
@@ -242,6 +247,7 @@
   const _qTimer = {};
   const _pendingWrites = new Set();
   function commitQty(seq) {
+    if (sharedOffline) return;
     clearTimeout(_qTimer[seq]);
     _pendingWrites.add(seq);
     _qTimer[seq] = setTimeout(() => {
@@ -257,6 +263,7 @@
   }
 
   function setQty(seq, q, persist) {
+    if (sharedOffline && persist !== false) return;
     q = Math.max(0, Math.min(99999, roundQty(bySeq[seq], q)));
     const was = state[seq].qty;
     state[seq].qty = q;
@@ -272,12 +279,11 @@
   function setGot(seq, v, persist) {
     state[seq].got = v;
     if (document.getElementById('mylist').classList.contains('open')) renderMyList();
-    if (persist !== false) {
-      db.from('shopping_state')
-        .update({ checked: v, updated_at: new Date().toISOString() })
-        .eq('user_id', USER_ID).eq('item_id', seq)
-        .then(({ error }) => { if (error) console.error('got sync error', error); });
-    }
+    if (sharedOffline || persist === false) return;
+    db.from('shopping_state')
+      .update({ checked: v, updated_at: new Date().toISOString() })
+      .eq('user_id', USER_ID).eq('item_id', seq)
+      .then(({ error }) => { if (error) console.error('got sync error', error); });
   }
 
   // ── Apply state to a row ────────────────────────────────────────────────
@@ -548,6 +554,7 @@
   resetBtn.addEventListener('click', () => { resetBtn.hidden = true; resetConfirm.hidden = false; });
   document.getElementById('reset-no').addEventListener('click', () => { resetConfirm.hidden = true; resetBtn.hidden = false; });
   document.getElementById('reset-yes').addEventListener('click', () => {
+    if (sharedOffline) return;
     resetConfirm.hidden = true; resetBtn.hidden = false;
     PRODUCTS.forEach(p => { state[p.seq] = { qty: 0, got: false }; applyRow(p.seq); });
     updateAllCatHeaders();
@@ -639,20 +646,32 @@
 
     // avatar / sign-out
     const avatar = document.getElementById('user-avatar');
-    avatar.textContent = USER_ID.charAt(0).toUpperCase();
-    avatar.title = USER_ID + ' · tap to sign out';
+    avatar.textContent = USER_ID ? USER_ID.charAt(0).toUpperCase() : '·';
+    avatar.title = USER_ID ? (USER_ID + ' · tap to sign out') : 'Catalog only';
     avatar.addEventListener('click', () => {
-      if (confirm('Sign out as ' + USER_ID + '?')) {
+      if (!USER_ID || confirm('Sign out as ' + USER_ID + '?')) {
         localStorage.removeItem('koope-auth');
         window.location.replace('login.html');
       }
     });
 
+    if (BROWSE && !USER_ID) {
+      showSharedOffline('The shared list is paused. This is the catalog only. Saved quantities were not loaded and nothing was changed.');
+      return;
+    }
+
     // load DB state
-    const { data, error } = await db.from('shopping_state')
-      .select('item_id, checked, quantity').eq('user_id', USER_ID);
-    if (error) {
-      document.getElementById('overlay').textContent = 'Could not connect. Check your internet connection.';
+    let data, error;
+    try {
+      ({ data, error } = await Promise.race([
+        db.from('shopping_state').select('item_id, checked, quantity').eq('user_id', USER_ID),
+        new Promise(resolve => setTimeout(() => resolve({ data: null, error: { message: 'Failed to fetch' } }), 8000))
+      ]));
+    } catch (e) {
+      error = e;
+    }
+    if (error || !Array.isArray(data)) {
+      showSharedOffline('The shared list is paused. Saved quantities were not loaded and nothing was changed.');
       return;
     }
     data.forEach(r => {
@@ -695,7 +714,31 @@
     });
 
     document.getElementById('overlay').style.display = 'none';
-    subscribe();
+    if (!sharedOffline) subscribe();
+  }
+
+  function showSharedOffline(text) {
+    sharedOffline = true;
+    document.body.classList.add('shared-offline');
+    const el = document.getElementById('shared-banner');
+    el.hidden = false;
+    el.textContent = text + ' ';
+    const link = document.createElement('a');
+    link.href = 'https://supabase.com/dashboard/project/yxkkseauqoiemyswknsx';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Resume the project';
+    el.appendChild(link);
+    PRODUCTS.forEach(p => applyRow(p.seq));
+    updateAllCatHeaders();
+    updateSummary();
+    CATEGORIES.forEach(cat => {
+      let open;
+      if (prefs.openCats && prefs.openCats[cat.badge] !== undefined) open = prefs.openCats[cat.badge];
+      else open = cat.ids.some(s => state[s].qty > 0);
+      setCatOpen(cat.badge, open);
+    });
+    document.getElementById('overlay').style.display = 'none';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

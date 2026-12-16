@@ -89,8 +89,9 @@
     button:disabled { opacity: 0.5; cursor: default; }
     button:not(:disabled):hover { background: var(--accent-strong); }
 
-    .hint { font-size: 12px; color: var(--text-muted); text-align: center; min-height: 16px; }
+    .hint { font-size: 12px; color: var(--text-muted); text-align: center; min-height: 16px; line-height: 1.4; }
     .hint.error { color: var(--danger); }
+    .hint a { color: var(--accent-strong); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -111,6 +112,7 @@
     <input type="password" id="password" placeholder="Password" autocomplete="current-password">
     <button id="go-btn" onclick="signIn()">Open my list</button>
     <p class="hint" id="hint">New here? Pick a username and password — your account is created automatically.</p>
+    <p class="hint" id="browse-row" hidden><a href="index.html?browse=1">Browse the catalog</a></p>
   </div>
 </div>
 
@@ -137,14 +139,45 @@
     btn.textContent = v ? 'Opening…' : 'Open my list';
   }
 
+  // A paused project stops serving its hostname. That is not a missing account,
+  // and it must not clear a saved sign-in or insert a new one.
+  function backendDown(error) {
+    if (!error) return false;
+    const msg = String(error.message || '') + ' ' + String(error.details || '');
+    if (/fetch|network|failed|timeout|resolve|enotfound|abort/i.test(msg)) return true;
+    return !error.code;
+  }
+
+  function showPaused() {
+    showHint('The shared list is paused, so sign-in cannot reach your saved quantities. They are still in the existing project.', true);
+    document.getElementById('browse-row').hidden = false;
+  }
+
+  function queryUser(username) {
+    const query = db.from('users').select('password_hash').eq('username', username).maybeSingle();
+    return Promise.race([
+      query,
+      new Promise(resolve => setTimeout(() => resolve({ data: null, error: { message: 'Failed to fetch' } }), 8000))
+    ]);
+  }
+
   // Auto-login if valid cached credentials
   (async () => {
     const cached = JSON.parse(localStorage.getItem('koope-auth') || 'null');
     if (!cached?.username || !cached?.hash) return;
-    const { data } = await db.from('users').select('password_hash').eq('username', cached.username).single();
+    let data, error;
+    try {
+      ({ data, error } = await queryUser(cached.username));
+    } catch (e) {
+      error = e;
+    }
+    if (backendDown(error)) {
+      window.location.replace('index.html');
+      return;
+    }
     if (data?.password_hash === cached.hash) {
       window.location.replace('index.html');
-    } else {
+    } else if (!error) {
       localStorage.removeItem('koope-auth');
     }
   })();
@@ -156,13 +189,29 @@
     if (!password)  { showHint('Enter a password.', true); return; }
 
     setLoading(true);
+    document.getElementById('browse-row').hidden = true;
     const hash = await sha256(password);
 
-    const { data: existing } = await db.from('users').select('password_hash').eq('username', username).single();
+    let existing, error;
+    try {
+      ({ data: existing, error } = await queryUser(username));
+    } catch (e) {
+      error = e;
+    }
+    if (backendDown(error)) {
+      showPaused();
+      setLoading(false);
+      return;
+    }
 
     if (!existing) {
-      const { error } = await db.from('users').insert({ username, password_hash: hash });
-      if (error) { showHint('Could not create account. Try again.', true); setLoading(false); return; }
+      const { error: insertError } = await db.from('users').insert({ username, password_hash: hash });
+      if (insertError) {
+        if (backendDown(insertError)) showPaused();
+        else showHint('Could not create account. Try again.', true);
+        setLoading(false);
+        return;
+      }
     } else if (existing.password_hash !== hash) {
       showHint('Wrong password.', true);
       setLoading(false);
