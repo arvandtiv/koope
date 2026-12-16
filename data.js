@@ -38,7 +38,7 @@ window.KOOPE_CATEGORIES = [
 ];
 
 window.KOOPE_PRODUCTS = [
-  { seq: 1, id: '270', name: 'Rotkäppchen Sekt, alkoholfrei', detail: 'Flasche', unit: 'Fl', price: '4,84 €', cat: 'getraenke', unavailable: true },
+  { seq: 1, id: '270', name: 'Rotkäppchen Sekt, alkoholfrei', detail: 'Flasche', unit: 'Fl', price: '4,84 €', cat: 'getraenke' },
   { seq: 2, id: '331', name: 'Natumi Haferdrink Natur', detail: '1 L', unit: 'Fl', price: '1,64 €', cat: 'getraenke', unavailable: true },
   { seq: 3, id: '267', name: 'Jolle Mate (Johannisbeere) – zickzack', detail: '0,5 L + 0,15 € Pfand', unit: 'Fl', price: '1,36 €', cat: 'getraenke', unavailable: true },
   { seq: 4, id: '266', name: 'KiLiMo (Sauerkirschlimo) – zickzack', detail: '0,5 L + 0,15 € Pfand', unit: 'Fl', price: '2,02 €', cat: 'getraenke' },
