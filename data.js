@@ -1,8 +1,8 @@
-// Koope catalog — 207 products, 30 categories. Generated data layer (v2.0).
+// Koope catalog — 208 products, 30 categories. Generated data layer (v2.0).
 // Each product: id = koope catalog #ID (searchable), seq = internal key for Supabase.
 // Auto-synced from shop.koope.de — see scripts/sync-catalog.mjs.
 
-window.KOOPE_UPDATED = '14.12.2026';
+window.KOOPE_UPDATED = '16.12.2026';
 
 window.KOOPE_CATEGORIES = [
   { badge: 'getraenke', title: 'Drinks', ids: [1,2,3,4,5,6,7,8,9,10] },
@@ -27,7 +27,7 @@ window.KOOPE_CATEGORIES = [
   { badge: 'bruehe', title: 'Broth & Seasoning', ids: [97,154] },
   { badge: 'gewuerze', title: 'Spices', ids: [98,99,100,101,102,103,104,105,106] },
   { badge: 'kraeuter', title: 'Herbs', ids: [107,108,109,110,111,112] },
-  { badge: 'trocken', title: 'Dried Fruit', ids: [113,114,115,116,117,118,119,120,169] },
+  { badge: 'trocken', title: 'Dried Fruit', ids: [113,114,115,116,117,118,119,120,169,208] },
   { badge: 'oliven', title: 'Oliven', ids: [121] },
   { badge: 'schoko', title: 'Chocolate & Sweets', ids: [122,123,124,125] },
   { badge: 'eis', title: 'Ice Cream & Sorbet', ids: [126,127,176,184] },
@@ -245,4 +245,5 @@ window.KOOPE_PRODUCTS = [
   { seq: 205, id: '402', name: 'Aufstrich, Apfel-Meerrettich (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '3,09 €', cat: 'aufstriche', isNew: true },
   { seq: 206, id: '404', name: 'Aufstrich, Aubergine (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '2,75 €', cat: 'aufstriche', isNew: true },
   { seq: 207, id: '403', name: 'Aufstrich, Möhre-Ingwer (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '2,75 €', cat: 'aufstriche', isNew: true },
+  { seq: 208, id: '407', name: 'Trockenobst, Maulbeeren (TR)', detail: 'ca. 1 kg', unit: 'kg', price: '12,36 €/kg', cat: 'trocken', isNew: true },
 ];
