@@ -13,6 +13,7 @@ on:
     types: [completed]
 
 permissions:
+  actions: read          # list the uploaded artifact before deploying
   contents: read
   pages: write
   id-token: write
@@ -31,6 +32,32 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+
+      # deploy-pages looks the artifact up immediately. The upload API is
+      # sometimes not visible yet, and the action then fails with
+      # "Found 0 artifact(s)" even though the upload succeeded. Wait until
+      # this run's github-pages artifact is listed, then deploy. Do not
+      # rebuild or rewrite data.js here — the catalog commit is the source.
+      - name: Wait until the Pages artifact is listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          url="repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts"
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if resp=$(gh api "$url" 2>/tmp/artifact-list.err); then
+              n=$(printf '%s' "$resp" | jq '[.artifacts[] | select(.name=="github-pages" and .expired==false)] | length')
+              echo "github-pages artifacts visible: $n (attempt $i)"
+              if [ "$n" -ge 1 ]; then
+                exit 0
+              fi
+            else
+              echo "artifact list failed (attempt $i): $(cat /tmp/artifact-list.err)"
+            fi
+            sleep 5
+          done
+          echo "::error::github-pages artifact was uploaded but never became visible to this workflow."
+          exit 1
 
       - uses: actions/deploy-pages@v4
         id: deployment

@@ -31,13 +31,24 @@ jobs:
       - name: Ping Supabase (keepalive + reachability)
         run: |
           # Same query the app runs on load. Expect HTTP 200.
-          code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' \
+          # curl's own failure (DNS, timeout) must not abort the step before we
+          # record it: a paused project stops serving its hostname (curl exit 6,
+          # NXDOMAIN). This ping cannot resume it, and it must not be replaced
+          # with a new project — shopping_state rows live in this one.
+          set +e
+          code=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' \
             "$SUPABASE_URL/rest/v1/shopping_state?select=item_id&limit=1" \
             -H "apikey: $SUPABASE_KEY" \
             -H "Authorization: Bearer $SUPABASE_KEY")
-          echo "Supabase responded HTTP $code"
-          if [ "$code" != "200" ]; then
-            echo "::error::Supabase backend is not healthy (HTTP $code). It may be paused or down."
+          curl_status=$?
+          set -e
+          echo "Supabase responded HTTP ${code:-000} (curl exit ${curl_status})"
+          if [ "$curl_status" -ne 0 ] || [ "${code:-000}" != "200" ]; then
+            if [ "$curl_status" -eq 6 ]; then
+              echo "::error::Supabase hostname does not resolve (NXDOMAIN). The project is paused or deleted. Resume yxkkseauqoiemyswknsx from the Supabase dashboard. Do not create a new project — the current shopping list is stored in this one."
+            else
+              echo "::error::Supabase backend is not healthy (HTTP ${code:-000}, curl exit ${curl_status}). It may be paused or down. Resume the existing project; do not create a new one."
+            fi
             exit 1
           fi
 
