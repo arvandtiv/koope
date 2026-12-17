@@ -2,7 +2,7 @@
 // Each product: id = koope catalog #ID (searchable), seq = internal key for Supabase.
 // Auto-synced from shop.koope.de — see scripts/sync-catalog.mjs.
 
-window.KOOPE_UPDATED = '16.12.2026';
+window.KOOPE_UPDATED = '17.12.2026';
 
 window.KOOPE_CATEGORIES = [
   { badge: 'getraenke', title: 'Drinks', ids: [1,2,3,4,5,6,7,8,9,10] },
@@ -67,7 +67,7 @@ window.KOOPE_PRODUCTS = [
   { seq: 27, id: '354', name: 'Linguine (IT, Bio-Hartweizengriess)', detail: 'nach Gewicht', unit: 'kg', price: '3,43 €/kg', cat: 'nudeln', unavailable: true },
   { seq: 28, id: '353', name: 'Vollkorn Spirelli (IT)', detail: 'nach Gewicht', unit: 'kg', price: '3,33 €/kg', cat: 'nudeln', unavailable: true },
   { seq: 29, id: '347', name: 'Dinkel Vollkornmehl (Biohof Reiche, LK Leipzig, Bioland)', detail: 'nach Gewicht', unit: 'kg', price: '2,58 €/kg', cat: 'getreide' },
-  { seq: 30, id: '161', name: 'Weizen Vollkornmehl (Maria Bienert, DE-Leipzig)', detail: 'nach Gewicht', unit: 'kg', price: '1,78 €/kg', cat: 'getreide' },
+  { seq: 30, id: '161', name: 'Weizen Vollkornmehl (Maria Bienert, DE-Leipzig)', detail: 'nach Gewicht', unit: 'kg', price: '2,36 €/kg', cat: 'getreide' },
   { seq: 31, id: '57', name: 'Couscous, Vollkorn', detail: 'nach Gewicht', unit: 'kg', price: '3,97 €/kg', cat: 'getreide', unavailable: true },
   { seq: 32, id: '283', name: 'Buchweizen (Tarabao, Polen)', detail: 'nach Gewicht', unit: 'kg', price: '4,38 €/kg', cat: 'getreide' },
   { seq: 33, id: '113', name: 'Hirse (Maria Bienert, DE-Leipzig)', detail: 'nach Gewicht', unit: 'kg', price: '3,09 €/kg', cat: 'getreide' },
@@ -162,7 +162,7 @@ window.KOOPE_PRODUCTS = [
   { seq: 122, id: '251', name: 'Choco Knuspies Dunkel – Kichererbsen (Hülsenreich)', detail: 'nach Gewicht', unit: 'kg', price: '22,47 €/kg', cat: 'schoko', unavailable: true },
   { seq: 123, id: '348', name: 'Kakaopulver (Nusskauf, Peru/DR)', detail: 'nach Gewicht', unit: 'kg', price: '24,14 €/kg', cat: 'schoko' },
   { seq: 124, id: '245', name: 'Schokolade, Himbeeren in Zartbitter (Tarabao, Ghana)', detail: 'nach Gewicht', unit: 'kg', price: '33,59 €/kg', cat: 'schoko' },
-  { seq: 125, id: '244', name: 'Schokolade, Zartbitter Kakaosplitter 70% (Tarabao, Ghana)', detail: 'nach Gewicht', unit: 'kg', price: '22,36 €/kg', cat: 'schoko' },
+  { seq: 125, id: '244', name: 'Schokolade, Zartbitter Kakaosplitter 70% (Tarabao, Ghana)', detail: 'nach Gewicht', unit: 'kg', price: '26,85 €/kg', cat: 'schoko' },
   { seq: 126, id: '381', name: 'Sorbet Schwarze Johannisbeere (Quietzsch)', detail: '110 ml', unit: 'Stk', price: '2,25 €', cat: 'eis' },
   { seq: 127, id: '380', name: 'Sorbet Zitrone (Quietzsch, Sizilien)', detail: '110 ml', unit: 'Stk', price: '2,25 €', cat: 'eis' },
   { seq: 128, id: '139', name: 'Seife, Lavaerde Lavendel (KOJE, DE-Lpz)', detail: '50 g · palmöl- & plastikfrei', unit: 'Stk', price: '2,63 €', cat: 'koerperpflege', unavailable: true },
@@ -177,9 +177,9 @@ window.KOOPE_PRODUCTS = [
   { seq: 137, id: '365', name: 'Handseife Citrus', detail: 'nach Gewicht', unit: 'kg', price: '6,20 €/kg', cat: 'reinigung' },
   { seq: 138, id: '41', name: 'Handseife Rosmarin', detail: 'nach Gewicht', unit: 'kg', price: '6,39 €/kg', cat: 'reinigung' },
   { seq: 139, id: '36', name: 'Maschinenspülmittel', detail: 'nach Gewicht', unit: 'kg', price: '3,65 €/kg', cat: 'reinigung' },
-  { seq: 140, id: '77', name: 'Waschmittel flüssig, Lavendel', detail: 'nach Gewicht', unit: 'kg', price: '2,70 €/kg', cat: 'reinigung' },
+  { seq: 140, id: '77', name: 'Waschmittel flüssig, Lavendel', detail: 'nach Gewicht', unit: 'kg', price: '2,40 €/kg', cat: 'reinigung' },
   { seq: 141, id: '253', name: 'Waschmittel Olive (Wolle & Seide)', detail: 'nach Gewicht', unit: 'kg', price: '7,06 €/kg', cat: 'reinigung' },
-  { seq: 142, id: '33', name: 'Waschmittel Pulver', detail: 'nach Gewicht', unit: 'kg', price: '3,69 €/kg', cat: 'reinigung' },
+  { seq: 142, id: '33', name: 'Waschmittel Pulver', detail: 'nach Gewicht', unit: 'kg', price: '3,81 €/kg', cat: 'reinigung' },
   { seq: 143, id: '34', name: 'WC-Reiniger Zeder-Citronella', detail: 'nach Gewicht', unit: 'kg', price: '2,61 €', cat: 'reinigung' },
   { seq: 144, id: '277', name: 'Waschsoda', detail: 'nach Gewicht', unit: 'kg', price: '0,49 €/kg', cat: 'reinigung' },
   { seq: 145, id: '93', name: 'Klopapier (Goldeimer, 100 % Recycling)', detail: '8 Rollen · Blauer Engel', unit: 'Pack', price: '4,71 €', cat: 'nonfood' },
@@ -238,12 +238,12 @@ window.KOOPE_PRODUCTS = [
   { seq: 198, id: '320', name: 'Obst, Clementinen (IT), [BESTELLWARE]', detail: '1kg', unit: '1kg', price: '4,77 €', cat: 'neu', isNew: true, unavailable: true },
   { seq: 199, id: '308', name: 'Obst, Orangen, Navel (IT) [BESTELLWARE]', detail: 'ca. 1 kg', unit: 'kg', price: '3,49 €/kg', cat: 'neu', isNew: true, unavailable: true },
   { seq: 200, id: '323', name: 'Obst, Zitronen (IT), [Bestellware]', detail: '500g', unit: '500g', price: '2,03 €', cat: 'neu', isNew: true, unavailable: true },
-  { seq: 201, id: '336', name: 'Obst Orangen [IT] Navel [LAGERWARE]', detail: 'ca. 1 kg', unit: 'kg', price: '3,49 €/kg', cat: 'neu', isNew: true },
-  { seq: 202, id: '328', name: 'Obst, Clementinen (IT), [Lagerware]', detail: 'ca. 1 kg', unit: 'kg', price: '4,77 €/kg', cat: 'neu', isNew: true },
+  { seq: 201, id: '336', name: 'Obst Orangen [IT] Navel [LAGERWARE]', detail: 'ca. 1 kg', unit: 'kg', price: '3,66 €/kg', cat: 'neu', isNew: true },
+  { seq: 202, id: '328', name: 'Obst, Clementinen (IT), [Lagerware]', detail: 'ca. 1 kg', unit: 'kg', price: '5,01 €/kg', cat: 'neu', isNew: true },
   { seq: 203, id: '401', name: 'Mohn', detail: '1 kg, ca. 1 kg', unit: 'kg', price: '6,18 €/kg', cat: 'neu', isNew: true },
   { seq: 204, id: '399', name: 'Nüsse, Mandeln, ganz (ES)', detail: 'ca. 1 kg', unit: 'kg', price: '14,96 €/kg', cat: 'nuesse', isNew: true },
   { seq: 205, id: '402', name: 'Aufstrich, Apfel-Meerrettich (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '3,09 €', cat: 'aufstriche', isNew: true },
   { seq: 206, id: '404', name: 'Aufstrich, Aubergine (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '2,75 €', cat: 'aufstriche', isNew: true },
   { seq: 207, id: '403', name: 'Aufstrich, Möhre-Ingwer (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '2,75 €', cat: 'aufstriche', isNew: true },
-  { seq: 208, id: '407', name: 'Trockenobst, Maulbeeren (TR)', detail: 'ca. 1 kg', unit: 'kg', price: '12,36 €/kg', cat: 'trocken', isNew: true },
+  { seq: 208, id: '407', name: 'Trockenobst, Maulbeeren (TR)', detail: 'ca. 1 kg', unit: 'kg', price: '12,36 €/kg', cat: 'trocken', isNew: true, unavailable: true },
 ];
