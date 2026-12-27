@@ -1,8 +1,8 @@
-// Koope catalog — 208 products, 30 categories. Generated data layer (v2.0).
+// Koope catalog — 209 products, 30 categories. Generated data layer (v2.0).
 // Each product: id = koope catalog #ID (searchable), seq = internal key for Supabase.
 // Auto-synced from shop.koope.de — see scripts/sync-catalog.mjs.
 
-window.KOOPE_UPDATED = '26.12.2026';
+window.KOOPE_UPDATED = '27.12.2026';
 
 window.KOOPE_CATEGORIES = [
   { badge: 'getraenke', title: 'Drinks', ids: [1,2,3,4,5,6,7,8,9,10] },
@@ -13,7 +13,7 @@ window.KOOPE_CATEGORIES = [
   { badge: 'nudeln', title: 'Pasta & Noodles', ids: [25,26,27,28,155,156,157,186,187] },
   { badge: 'getreide', title: 'Grains & Flour', ids: [29,30,31,32,33,34,35,36,37,38,152,162] },
   { badge: 'muesli', title: 'Muesli & Flakes', ids: [39,40,41] },
-  { badge: 'reis', title: 'Rice & Legumes', ids: [42,43,44,45,46,47,48,49,50,163,164] },
+  { badge: 'reis', title: 'Rice & Legumes', ids: [42,43,44,45,46,47,48,49,50,163,164,209] },
   { badge: 'nuesse', title: 'Nuts & Seeds', ids: [51,52,53,54,55,56,57,58,59,60,189,190,204] },
   { badge: 'nussmus', title: 'Nut Butter', ids: [61,62,63,64,65,66,158,188] },
   { badge: 'aufstriche', title: 'Savory Spreads', ids: [67,68,69,70,71,72,73,74,75,159,160,161,205,206,207] },
@@ -246,4 +246,5 @@ window.KOOPE_PRODUCTS = [
   { seq: 206, id: '404', name: 'Aufstrich, Aubergine (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '2,75 €', cat: 'aufstriche', isNew: true },
   { seq: 207, id: '403', name: 'Aufstrich, Möhre-Ingwer (DE / EU/Nicht-EU)', detail: '250 g', unit: '250 g', price: '2,75 €', cat: 'aufstriche', isNew: true },
   { seq: 208, id: '407', name: 'Trockenobst, Maulbeeren (TR)', detail: 'ca. 1 kg', unit: 'kg', price: '12,36 €/kg', cat: 'trocken', isNew: true, unavailable: true },
+  { seq: 209, id: '408', name: 'Linsen, beluga (DE/Hessen)', detail: '25 kg, ca. 1 kg', unit: 'kg', price: '6,52 €/kg', cat: 'reis', isNew: true },
 ];
